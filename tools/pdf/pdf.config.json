@@ -1,0 +1,9 @@
+{
+  "title": "Business Applications Architecture Portal",
+  "subtitle": "Architecture, governance and delivery guidance for Dynamics 365, Power Platform, Microsoft 365 Copilot, Copilot Studio and Microsoft Foundry.",
+  "label": "Architecture Portal · Technical Documentation",
+  "repository": "github.com/CristianSoft/businessapps-architecture-portal",
+  "version": "1.0.0",
+  "output": "pdf/businessapps-architecture-portal.pdf",
+  "sources": ["README.md", "docs", "technical", "code"]
+}
