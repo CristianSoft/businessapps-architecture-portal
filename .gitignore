@@ -1,0 +1,10 @@
+node_modules/
+dist/
+bin/
+obj/
+out/
+*.snk
+.env
+local.settings.json
+.vscode/
+.DS_Store
