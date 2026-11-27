@@ -1,0 +1,19 @@
+{
+  "EnvironmentVariables": [
+    { "SchemaName": "ctso_OrdersApiBaseUrl", "Value": "https://api.contoso.com/orders" },
+    { "SchemaName": "ctso_KnowledgeSiteUrl", "Value": "https://contoso.sharepoint.com/sites/support" },
+    { "SchemaName": "ctso_EnableAutonomousRefunds", "Value": "false" }
+  ],
+  "ConnectionReferences": [
+    {
+      "LogicalName": "ctso_sharedorders_connref",
+      "ConnectionId": "<prod-orders-connection-id>",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_ctso-5forders"
+    },
+    {
+      "LogicalName": "ctso_dataverse_connref",
+      "ConnectionId": "<prod-dataverse-connection-id>",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+    }
+  ]
+}

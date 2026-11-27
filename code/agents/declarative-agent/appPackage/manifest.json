@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.21/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.21",
+  "version": "1.0.0",
+  "id": "8f1d2c4e-5b6a-4c7d-9e0f-1a2b3c4d5e6f",
+  "developer": {
+    "name": "Engineer Verduga",
+    "websiteUrl": "https://github.com/CristianSoft",
+    "privacyUrl": "https://github.com/CristianSoft/businessapps-architecture-portal",
+    "termsOfUseUrl": "https://github.com/CristianSoft/businessapps-architecture-portal"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "Sales Policy Advisor",
+    "full": "Sales Policy Advisor for Microsoft 365 Copilot"
+  },
+  "description": {
+    "short": "Answers pricing, discount and contract policy questions.",
+    "full": "A declarative agent that answers sellers' questions about pricing, discount approval and contract policy, grounded in the official sales policy site, and checks order status."
+  },
+  "accentColor": "#5B5BD6",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "salesPolicyAdvisor",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  },
+  "permissions": ["identity"],
+  "validDomains": []
+}

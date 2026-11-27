@@ -1,0 +1,33 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/plugin/v2.2/schema.json",
+  "schema_version": "v2.2",
+  "name_for_human": "Contoso Orders",
+  "description_for_human": "Look up the status of Contoso sales orders.",
+  "namespace": "contosoorders",
+  "functions": [
+    {
+      "name": "getOrderStatus",
+      "description": "Returns the fulfilment status, promised delivery date and any blocking reason for a sales order. Use when the user provides an order number in the format SO-######.",
+      "capabilities": {
+        "response_semantics": {
+          "data_path": "$",
+          "properties": {
+            "title": "$.orderNumber",
+            "subtitle": "$.status"
+          }
+        }
+      }
+    }
+  ],
+  "runtimes": [
+    {
+      "type": "OpenApi",
+      "auth": {
+        "type": "OAuthPluginVault",
+        "reference_id": "${{CONTOSO_ORDERS_OAUTH_REGISTRATION_ID}}"
+      },
+      "spec": { "url": "openapi.yaml" },
+      "run_for_functions": ["getOrderStatus"]
+    }
+  ]
+}

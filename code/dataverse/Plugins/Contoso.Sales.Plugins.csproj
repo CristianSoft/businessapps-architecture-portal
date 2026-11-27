@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Dataverse plug-in assembly. Plug-ins must target .NET Framework 4.6.2 and be strong-name signed. -->
+  <PropertyGroup>
+    <TargetFramework>net462</TargetFramework>
+    <AssemblyName>Contoso.Sales.Plugins</AssemblyName>
+    <RootNamespace>Contoso.Sales.Plugins</RootNamespace>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>Contoso.Sales.Plugins.snk</AssemblyOriginatorKeyFile>
+    <Authors>Engineer Verduga</Authors>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CrmSdk.CoreAssemblies" Version="9.0.2.56" />
+  </ItemGroup>
+</Project>

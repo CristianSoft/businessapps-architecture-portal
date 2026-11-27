@@ -1,0 +1,13 @@
+{
+  "defaults": {
+    "region": "unitedstates",
+    "currency": "USD",
+    "language": 1033
+  },
+  "environments": [
+    { "name": "ctso-crm-dev",  "type": "Sandbox",    "domain": "ctsocrmdev",  "securityGroupId": "00000000-0000-0000-0000-000000000001", "templates": "D365_Sales,D365_CustomerService" },
+    { "name": "ctso-crm-test", "type": "Sandbox",    "domain": "ctsocrmtest", "securityGroupId": "00000000-0000-0000-0000-000000000002", "templates": "D365_Sales,D365_CustomerService" },
+    { "name": "ctso-crm-prod", "type": "Production", "domain": "ctsocrm",     "securityGroupId": "00000000-0000-0000-0000-000000000003", "templates": "D365_Sales,D365_CustomerService" },
+    { "name": "ctso-pipelines-host", "type": "Production", "domain": "ctsopipelines", "securityGroupId": "00000000-0000-0000-0000-000000000004" }
+  ]
+}

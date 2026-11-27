@@ -1,0 +1,53 @@
+openapi: 3.0.3
+info:
+  title: Contoso Orders API
+  version: 1.0.0
+  description: Read-only order status API exposed through Azure API Management.
+servers:
+  - url: https://api.contoso.com/orders/v1
+paths:
+  /orders/{orderNumber}/status:
+    get:
+      operationId: getOrderStatus
+      summary: Get the fulfilment status of a sales order
+      description: Returns status, promised delivery date and blocking reason for a sales order number such as SO-004471.
+      parameters:
+        - name: orderNumber
+          in: path
+          required: true
+          description: Sales order number in the format SO-######.
+          schema:
+            type: string
+            pattern: '^SO-\d{6}$'
+      responses:
+        '200':
+          description: Order status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderStatus'
+        '404':
+          description: Order not found or not visible to the caller
+components:
+  schemas:
+    OrderStatus:
+      type: object
+      properties:
+        orderNumber: { type: string, example: SO-004471 }
+        customerName: { type: string, example: Fabrikam Ltd. }
+        status:
+          type: string
+          enum: [Open, Confirmed, Picked, Shipped, Invoiced, OnHold, Cancelled]
+        promisedDate: { type: string, format: date }
+        blockingReason: { type: string, nullable: true, example: Credit limit exceeded }
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: https://login.microsoftonline.com/common/oauth2/v2.0/authorize
+          tokenUrl: https://login.microsoftonline.com/common/oauth2/v2.0/token
+          scopes:
+            api://contoso-orders/Orders.Read: Read order status
+security:
+  - oauth2: [api://contoso-orders/Orders.Read]

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.4/schema.json",
+  "version": "v1.4",
+  "name": "Sales Policy Advisor",
+  "description": "Answers questions about pricing, discount approval thresholds and contract policy, and checks order status for sellers.",
+  "instructions": "$[file('instruction.txt')]",
+  "capabilities": [
+    {
+      "name": "OneDriveAndSharePoint",
+      "items_by_url": [
+        { "url": "https://contoso.sharepoint.com/sites/sales-policy" }
+      ]
+    }
+  ],
+  "conversation_starters": [
+    { "title": "Discount approval", "text": "Who must approve a 22% discount on a 3-year deal?" },
+    { "title": "Payment terms", "text": "What payment terms can I offer a new public-sector customer?" },
+    { "title": "Order status", "text": "What is the status of order SO-004471?" },
+    { "title": "Contract clauses", "text": "Which liability clauses need legal review?" }
+  ],
+  "actions": [
+    { "id": "ordersPlugin", "file": "ai-plugin.json" }
+  ]
+}

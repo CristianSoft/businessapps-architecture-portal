@@ -1,0 +1,104 @@
+# Build a managed solution from source, check it, and deploy to TEST and PROD.
+# PROD requires approval through the GitHub "production" environment protection rule.
+# Author: Engineer Verduga
+name: deploy-solution
+
+on:
+  push:
+    branches: [main]
+    paths: ["solutions/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  SOLUTION: ctso_ServiceAgents
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/powerplatform-actions/actions-install@v1
+
+      - name: Pack managed solution
+        uses: microsoft/powerplatform-actions/pack-solution@v1
+        with:
+          solution-folder: solutions/${{ env.SOLUTION }}/src
+          solution-file: out/${{ env.SOLUTION }}_managed.zip
+          solution-type: Managed
+
+      - name: Solution checker
+        uses: microsoft/powerplatform-actions/check-solution@v1
+        with:
+          environment-url: ${{ vars.PP_DEV_URL }}
+          app-id: ${{ vars.PP_APP_ID }}
+          tenant-id: ${{ vars.PP_TENANT_ID }}
+          use-federated-credentials: true
+          path: out/${{ env.SOLUTION }}_managed.zip
+          error-level: HighIssueCount
+          error-threshold: 0
+          fail-on-analysis-error: true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: managed-solution
+          path: out/${{ env.SOLUTION }}_managed.zip
+
+  deploy-test:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/powerplatform-actions/actions-install@v1
+      - uses: actions/download-artifact@v4
+        with: { name: managed-solution, path: out }
+
+      - name: Import to TEST
+        uses: microsoft/powerplatform-actions/import-solution@v1
+        with:
+          environment-url: ${{ vars.PP_TEST_URL }}
+          app-id: ${{ vars.PP_APP_ID }}
+          tenant-id: ${{ vars.PP_TENANT_ID }}
+          use-federated-credentials: true
+          solution-file: out/${{ env.SOLUTION }}_managed.zip
+          use-deployment-settings-file: true
+          deployment-settings-file: code/alm/deploymentSettings/test.json
+          activate-plugins: true
+          force-overwrite: true
+          publish-changes: true
+
+      - name: Agent evaluation gate
+        run: |
+          # Calls the deployed agent with the test set and fails below the threshold.
+          python code/alm/agent-eval/run_eval.py \
+            --testset code/alm/agent-eval/customeragent.testset.csv \
+            --threshold 0.90
+        env:
+          DIRECTLINE_SECRET: ${{ secrets.TEST_AGENT_DIRECTLINE_SECRET }}
+
+  deploy-prod:
+    needs: deploy-test
+    runs-on: ubuntu-latest
+    environment: production   # protected: required reviewers
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/powerplatform-actions/actions-install@v1
+      - uses: actions/download-artifact@v4
+        with: { name: managed-solution, path: out }
+
+      - name: Import to PROD
+        uses: microsoft/powerplatform-actions/import-solution@v1
+        with:
+          environment-url: ${{ vars.PP_PROD_URL }}
+          app-id: ${{ vars.PP_APP_ID }}
+          tenant-id: ${{ vars.PP_TENANT_ID }}
+          use-federated-credentials: true
+          solution-file: out/${{ env.SOLUTION }}_managed.zip
+          use-deployment-settings-file: true
+          deployment-settings-file: code/alm/deploymentSettings/prod.json
+          activate-plugins: true
+          publish-changes: true
