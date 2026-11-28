@@ -57,7 +57,7 @@ flowchart TD
     Q3 -->|no| PC["GAP · PRO-CODE<br/>plug-ins · PCF · X++ · Azure"]
 ```
 
-Each gap is estimated in **T-shirt sizes** and gets an **owner**. Every pro-code gap needs a written justification. In my experience, roughly 30–40 % of "must-have" customisations disappear once the business sees the standard process demonstrated with its own data.
+Each gap is estimated in **T-shirt sizes** and gets an **owner**. Every pro-code gap needs a written justification. A significant share of "must-have" customisations usually disappears once the business sees the standard process demonstrated with its own data.
 
 ### 3.2 AI readiness assessment
 
